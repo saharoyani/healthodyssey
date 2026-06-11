@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Health Odyssey — Journey Through the Stories That Changed Humanity</title>
+  <meta name="description" content="An interactive public health simulation. Become a disease detective, exposure scientist, and outbreak responder across the cases that built — and are still building — public health." />
+  <meta property="og:title" content="The Health Odyssey" />
+  <meta property="og:description" content="Journey Through the Stories That Changed Humanity." />
+  <meta property="og:image" content="health-odyssey-hero.png" />
+  <meta property="og:type" content="website" />
+  <link rel="preload" as="image" href="health-odyssey-hero.png" />
+  <style>
+    html, body { margin: 0; padding: 0; background: #0B1220; color: #EDE7DA; }
+    #root { min-height: 100vh; }
+    /* Pre-paint splash so the screen isn't white while the bundle loads */
+    #boot {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: #0B1220 url("health-odyssey-hero.png") center / cover no-repeat;
+      font-family: Georgia, 'Times New Roman', serif; letter-spacing: 4px;
+      color: #E9C46A; font-size: 13px; text-transform: uppercase;
+      transition: opacity .5s ease;
+    }
+    #boot span {
+      background: rgba(5,8,16,0.55); padding: 10px 18px; border-radius: 30px;
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <div id="boot"><span>Loading the Odyssey…</span></div>
+
+  <!-- Background score. Replace the .mp3 filename to change the track.
+       Edit AUDIO_CREDIT to show proper attribution in the app footer
+       (replace the placeholder below with the real title / artist / license). -->
+  <script>
+    window.HEALTH_ODYSSEY_AUDIO = "health-odyssey-score.mp3";
+    window.HEALTH_ODYSSEY_AUDIO_CREDIT = "Interstellar Mystery — ambient score";
+  </script>
+
+  <script src="app.js"></script>
+  <script>
+    // Fade out the boot splash once React has mounted into #root.
+    (function () {
+      var boot = document.getElementById('boot');
+      var tries = 0;
+      var t = setInterval(function () {
+        var root = document.getElementById('root');
+        if ((root && root.childElementCount > 0) || ++tries > 80) {
+          clearInterval(t);
+          if (boot) { boot.style.opacity = '0'; setTimeout(function(){ boot.remove(); }, 500); }
+        }
+      }, 100);
+    })();
+  </script>
+</body>
+</html>
